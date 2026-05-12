@@ -1,0 +1,224 @@
+{
+  "group_members": [
+    {
+      "name": "Ahmed Hossam Mohamed Mohamed",
+      "id": "2402249927"
+    },
+    {
+      "name": "Rahma Mohamed Mahrous",
+      "id": "2402244284"
+    },
+    {
+      "name": "Ethar Emad El-Maghraby ",
+      "id": "2402247818"
+    },
+    {
+      "name": "Mahitab Hesham Tawfeq Ibrahim",
+      "id": "2402242905"
+    },
+    {
+      "name": "Mariem Osama Ahmed Mohammed",
+      "id": "2402245940"
+    }
+  ],
+  "best_hyperparameters": {
+    "knn_classf_optimized": {
+      "metric": "manhattan",
+      "n_neighbors": 9,
+      "p": 1,
+      "weights": "distance"
+    },
+    "knn_r_optimized": {
+      "metric": "euclidean",
+      "n_neighbors": 7,
+      "p": 1,
+      "weights": "distance"
+    },
+    "knn_opt": {
+      "n_neighbors": 7,
+      "weights": "distance",
+      "leaf_size": 30,
+      "p": 2,
+      "metric": "euclidean"
+    },
+    "svc_optimized": {
+      "C": 100,
+      "gamma": 0.1,
+      "kernel": "rbf",
+      "degree": 2,
+      "probability": true
+    },
+    "svr_optimized": {
+      "kernel": "rbf",
+      "gamma": "scale",
+      "epsilon": 0.1,
+      "C": 10,
+      "degree": 2
+    },
+    "rfc_optimized": {
+      "n_estimators": 300,
+      "min_samples_split": 5,
+      "max_features": "sqrt",
+      "max_depth": null,
+      "bootstrap": true
+    },
+    "rfr_optimized": {
+      "n_estimators": 200,
+      "min_samples_leaf": 1,
+      "max_features": null,
+      "max_depth": 20,
+      "bootstrap": true
+    },
+    "best_ridge_alpha": 0.001,
+    "best_lasso_alpha": 0.001,
+    "best_lasso": {
+      "alpha": 0.001,
+      "polynomial_degree": 2,
+      "max_iter": 10000
+    },
+    "best_ridge": {
+      "alpha": 0.001,
+      "polynomial_degree": 2
+    },
+    "model_l1": {
+      "C": 0.1,
+      "penalty": "l1",
+      "solver": "saga",
+      "max_iter": 3000
+    },
+    "model_l2": {
+      "C": 0.1,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 3000
+    },
+    "best_logreg": {
+      "C": 0.1,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 3000,
+      "random_state": 42
+    },
+    "stacking_reg": {
+      "estimators": [
+        "knn_r_optimized",
+        "svr_optimized",
+        "rfr_optimized"
+      ],
+      "final_estimator": "Ridge",
+      "final_estimator_alpha": 0.001,
+      "cv": 5
+    },
+    "stacking_clf": {
+      "estimators": [
+        "knn_classf_optimized",
+        "svc_optimized",
+        "rfc_optimized"
+      ],
+      "final_estimator": "LogisticRegression",
+      "final_estimator_C": 0.1,
+      "final_estimator_solver": "lbfgs",
+      "final_estimator_max_iter": 3000,
+      "cv": 5,
+      "stack_method": "predict"
+    },
+    "voting_reg": {
+      "estimators": [
+        "knn_r_optimized",
+        "svr_optimized",
+        "rfr_optimized"
+      ],
+      "voting": "average"
+    },
+    "voting_clf_soft": {
+      "estimators": [
+        "knn_classf_optimized",
+        "svc_optimized",
+        "rfc_optimized"
+      ],
+      "voting": "soft"
+    },
+    "voting_clf_hard": {
+      "estimators": [
+        "knn_classf_optimized",
+        "svc_optimized",
+        "rfc_optimized"
+      ],
+      "voting": "hard"
+    }
+  },
+  "cv_stability": {
+    "knn_regressor": {
+      "mean": 0.954331,
+      "std": 0.004461,
+      "fold_scores": [
+        0.959852,
+        0.950308,
+        0.959234,
+        0.953172,
+        0.949091
+      ],
+      "metric": "r2"
+    },
+    "svr_rbf": {
+      "mean": 0.976605,
+      "std": 0.003452,
+      "fold_scores": [
+        0.98034,
+        0.977027,
+        0.979239,
+        0.975988,
+        0.970429
+      ],
+      "metric": "r2"
+    },
+    "random_forest_regressor": {
+      "mean": 0.980102,
+      "std": 0.005827,
+      "fold_scores": [
+        0.987655,
+        0.971911,
+        0.982533,
+        0.98357,
+        0.974842
+      ],
+      "metric": "r2"
+    },
+    "knn_classifier": {
+      "mean": 0.904713,
+      "std": 0.0061,
+      "fold_scores": [
+        0.900864,
+        0.914082,
+        0.905161,
+        0.896008,
+        0.90745
+      ],
+      "metric": "accuracy"
+    },
+    "svc_rbf": {
+      "mean": 0.945543,
+      "std": 0.00124,
+      "fold_scores": [
+        0.945348,
+        0.946111,
+        0.944317,
+        0.944317,
+        0.947623
+      ],
+      "metric": "accuracy"
+    },
+    "random_forest_classifier": {
+      "mean": 0.957136,
+      "std": 0.002105,
+      "fold_scores": [
+        0.958058,
+        0.9606,
+        0.95525,
+        0.95703,
+        0.954742
+      ],
+      "metric": "accuracy"
+    }
+  }
+}
